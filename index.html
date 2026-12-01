@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amar Agent Voice Test</title>
+<style>
+body {
+  background: #14243b;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 30px;
+}
+button {
+  background: #2879c9;
+  color: white;
+  border: 0;
+  padding: 15px 25px;
+  border-radius: 10px;
+  font-size: 18px;
+}
+#result {
+  margin-top: 25px;
+  padding: 15px;
+  background: #293e5d;
+  border-radius: 10px;
+  min-height: 60px;
+}
+</style>
+</head>
+<body>
+<h1>🤖 AMAR AGENT</h1>
+<h3>Voice Test</h3>
+<p id="status">Amar tayyar hai ❤️</p>
+<button id="mic">🎤 Bolo</button>
+<div id="result">Tumhari awaaz yahan likhi jayegi.</div>
+
+<script>
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+const statusBox = document.getElementById("status");
+const resultBox = document.getElementById("result");
+
+document.getElementById("mic").onclick = () => {
+  if (!SpeechRecognition) {
+    statusBox.textContent = "Voice recognition available nahi hai.";
+    return;
+  }
+
+  const rec = new SpeechRecognition();
+  rec.lang = "ur-PK";
+  rec.interimResults = false;
+
+  rec.onstart = () => {
+    statusBox.textContent = "Amar sun raha hai...";
+  };
+
+  rec.onresult = (event) => {
+    resultBox.textContent =
+      event.results[0][0].transcript;
+    statusBox.textContent = "Amar ne sun liya ❤️";
+  };
+
+  rec.onerror = (event) => {
+    statusBox.textContent =
+      "Voice error: " + event.error;
+  };
+
+  rec.onend = () => {
+    console.log("Voice test finished");
+  };
+
+  rec.start();
+};
+</script>
+</body>
+</html>
